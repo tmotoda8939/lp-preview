@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<title>親方、これどうします？ が減る会社へ｜ATAMA ai</title>
+<meta name="description" content="現場の判断を登録して、若手がAIに聞けるようにします。建設・製造・設備の会社向け。月額10万円から。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body,h1,h2,h3,h4,p,ul,ol,dl,dd,figure,table,blockquote{margin:0;padding:0}
+ul,ol{list-style:none}
+[hidden]{display:none!important}
+img{display:block;max-width:100%;height:auto}
+table{border-collapse:collapse;width:100%}
+a{color:inherit}
+h1,h2,h3{word-break:auto-phrase;line-break:strict}
+button,input,textarea,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--focus,#1a6fd4);outline-offset:2px}
+.lead{display:grid;gap:16px}
+.lead label{display:grid;gap:5px;font-size:15px;font-weight:700}
+.lead label em{font-style:normal;font-weight:400;font-size:13px;opacity:.75;display:inline-block}
+.lead input:not([type=hidden]),.lead textarea{width:100%;font-weight:400;font-size:16px;line-height:1.6;padding:11px 12px;background:var(--f-bg,#fff);color:var(--f-ink,#1b1b1b);border:1px solid var(--f-line,#8a8a8a);border-radius:var(--f-r,0)}
+.lead textarea{min-height:96px;resize:vertical}
+.lead .hp{position:absolute;left:-9999px}
+.lead button{justify-self:stretch;border:0;cursor:pointer;background:var(--cta);color:var(--cta-ink,#fff);font-weight:700;font-size:18px;line-height:1.4;padding:18px 20px;border-radius:var(--f-r,0)}
+.lead button:hover{filter:brightness(1.12)}
+.lead button[disabled]{opacity:.6;cursor:wait}
+.lead .note{font-size:13px;line-height:1.7}
+.lead .err{color:#b3140c;background:#fff;padding:8px 12px;font-size:14px;line-height:1.6}
+.done{padding:28px 24px;background:#fff;color:#1b1b1b;border:1px solid #8a8a8a;line-height:1.9}
+.done b{display:block;font-size:20px;margin-bottom:6px}
+.btn{display:inline-block;background:var(--cta);color:var(--cta-ink,#fff);font-weight:700;text-decoration:none;line-height:1.4;padding:16px 28px;border-radius:var(--f-r,0)}
+.btn:hover{filter:brightness(1.12)}
+.foot{font-size:13px;line-height:1.9}
+.stick{display:none}
+@media(max-width:760px){
+ .stick{display:block;position:fixed;inset:auto 0 0 0;z-index:20;background:var(--cta);color:var(--cta-ink,#fff);text-align:center;text-decoration:none;font-weight:700;font-size:16px;padding:15px 12px calc(15px + env(safe-area-inset-bottom));transform:translateY(110%);transition:transform .2s}
+ .stick.on{transform:none}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.stick{transition:none}}
+
+:root{--cta:#ffd400;--cta-ink:#111;--f-line:#111}
+body{font-family:"Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;background:#fff;color:#111;font-size:18px;line-height:1.85}
+.w{max-width:1120px;margin:0 auto;padding:0 28px}
+.hero{position:relative;height:min(88vh,800px);min-height:560px;overflow:hidden;background:#333}
+.hero img{width:100%;height:100%;object-fit:cover;object-position:50% 35%}
+.hero h1{position:absolute;left:0;bottom:0;background:#ffd400;font-weight:900;font-size:clamp(34px,6.2vw,84px);line-height:1.2;padding:26px 44px 30px 28px;letter-spacing:-.02em}
+.hero .nm{position:absolute;left:28px;top:22px;background:#111;color:#fff;font-weight:700;padding:6px 14px;font-size:16px}
+.open{display:grid;grid-template-columns:1.2fr 1fr;gap:60px;padding:64px 28px;align-items:end}
+.open p{font-size:20px}
+.open .btn{font-size:19px;text-align:center}
+.open small{display:block;font-size:14px;margin-top:10px}
+h2{font-weight:900;font-size:clamp(27px,3.6vw,46px);line-height:1.35;letter-spacing:-.01em}
+.calls{background:#111;color:#fff;padding:70px 0}
+.calls table{margin-top:30px;font-size:19px}
+.calls td,.calls th{border-top:1px solid #555;padding:16px 0;text-align:left;vertical-align:top;font-weight:400}
+.calls th{width:110px;color:#ffd400;font-weight:700;font-variant-numeric:tabular-nums}
+.calls td:last-child{width:34%;color:#bbb}
+.split{display:grid;grid-template-columns:1fr 1fr}
+.split img{width:100%;height:100%;min-height:420px;object-fit:cover}
+.split .t{padding:70px 56px}
+.split p{margin-top:18px}
+.ans{border:3px solid #111;margin-top:28px}
+.ans p{margin:0;padding:16px 20px}
+.ans .q{border-bottom:3px solid #111;font-weight:700}
+.ans .src{border-top:1px solid #999;font-size:14px;padding:10px 20px}
+.steps{padding:80px 0}
+.steps ol{margin-top:34px;border-bottom:3px solid #111}
+.steps li{display:grid;grid-template-columns:280px 1fr;gap:30px;border-top:3px solid #111;padding:22px 0}
+.steps b{font-size:24px;font-weight:900;line-height:1.4}
+.cost{background:#ffd400;padding:56px 0}
+.cost .w{display:grid;grid-template-columns:auto 1fr;gap:56px;align-items:center}
+.cost strong{font-weight:900;font-size:clamp(46px,7vw,92px);line-height:1;letter-spacing:-.03em;white-space:nowrap}
+.cost strong small{font-size:.38em;letter-spacing:0}
+.ask{display:grid;grid-template-columns:1fr 1.1fr;gap:60px;padding:80px 28px}
+.ask h2+p{margin-top:18px}
+.ask img{margin-top:28px;height:260px;width:100%;object-fit:cover}
+.foot{background:#111;color:#ddd;padding:30px 0 80px}
+@media(max-width:760px){
+ body{font-size:16px}.w{padding:0 18px}
+ .hero{height:74vh;min-height:470px}.hero h1{padding:16px 16px 18px;font-size:min(7.6vw,35px);letter-spacing:-.04em}.hero .nm{left:18px;top:16px;font-size:14px}
+ .hero img{object-position:22% 50%}
+ .open,.ask{grid-template-columns:1fr;gap:28px;padding:38px 18px}.open p{font-size:17px}.open .btn{display:block}
+ .calls{padding:46px 0}.calls table{font-size:16px}.calls th{width:62px}.calls td:last-child{display:none}
+ .split{grid-template-columns:1fr}.split img{min-height:0;height:250px}.split .t{padding:38px 18px}
+ .steps{padding:48px 0}.steps li{grid-template-columns:1fr;gap:6px}.steps b{font-size:20px}
+ .cost .w{grid-template-columns:1fr;gap:16px}
+}
+</style>
+</head>
+<body><p style="margin:0;padding:8px 14px;background:#222;color:#fff;font:14px/1.6 sans-serif;text-align:center">確認用の案です。内容は変わることがあります。 <a href="index.html" style="color:#fff">一覧へ戻る</a></p>
+<header class="hero">
+  <img src="images/daiku_ushiro.jpg" alt="帽子と手袋の職人が、柱に定規を当てて寸法を測っている後ろ姿" width="1800" height="1200">
+  <p class="nm">ATAMA&nbsp;ai</p>
+  <h1>「これ、どうします？」<br>今日だけで何回目ですか。</h1>
+</header>
+<section class="w open">
+  <p>現場で迷うたびに、若い人はあなたに電話します。答えはあなたの頭の中にしかないからです。その答えを登録して、AIに聞けば返ってくるようにするのがATAMA&nbsp;aiです。</p>
+  <div><a class="btn" href="#form">無料で話を聞いてみる</a><small>入力は1分ほど。電話番号はなくても送れます。</small></div>
+</section>
+<section class="calls"><div class="w">
+  <h2>ある日の着信</h2>
+  <table>
+    <tr><th>7:40</th><td>「雨ですけど、今日やります？」</td><td>雨量と工程の見方</td></tr>
+    <tr><th>9:15</th><td>「寸法が図面と3ミリ違います」</td><td>許せるずれの範囲</td></tr>
+    <tr><th>11:50</th><td>「お客さんが追加でここも、って」</td><td>無料でやる線引き</td></tr>
+    <tr><th>14:20</th><td>「いつもの材料、欠品だそうです」</td><td>代わりに使える品</td></tr>
+    <tr><th>18:05</th><td>「応募の人に、何を聞けばいいですか」</td><td>採る人の見分け方</td></tr>
+  </table>
+  <p style="margin-top:18px;font-size:14px;color:#bbb">よくある場面をもとにした例です。</p>
+</div></section>
+<section class="split">
+  <img src="images/koba_dougu.jpg" alt="工具が壁一面に掛かった作業場" width="1800" height="1012" loading="lazy">
+  <div class="t">
+    <h2>道具の置き場所みたいに、答えの置き場所を決める。</h2>
+    <p>誰が聞いても同じ答えが出て、どの記録をもとにしたかも分かります。</p>
+    <div class="ans">
+      <p class="q">材料が欠品です。代わりは何を使えばいいですか</p>
+      <p>屋外なら、登録されている代替品は2つです。お客さまへの事前連絡が必要とされています。迷う場合は工事部長に確認してください。</p>
+      <p class="src">元の記録：材料の代替ルール（社長確認済み）　※表示の例</p>
+    </div>
+  </div>
+</section>
+<section class="steps"><div class="w">
+  <h2>机に向かってもらう時間は、ほとんど要りません</h2>
+  <ol>
+    <li><b>話を聞きます</b><p>よく聞かれること、失敗したこと、これだけは守ってほしいこと。思いついた順で構いません。</p></li>
+    <li><b>文章にします</b><p>話した内容や、お手元の資料とPDFを、短い決まりごとに整理します。ここまでは下書きです。</p></li>
+    <li><b>見て、直してもらいます</b><p>「うちは違う」と言ってください。確認が済んだものだけをAIが使います。</p></li>
+    <li><b>社員が聞きます</b><p>答えが古くなったら、その記録だけ直せば済みます。</p></li>
+  </ol>
+</div></section>
+<section class="cost"><div class="w">
+  <strong><small>月</small>10<small>万円から</small></strong>
+  <p>はじめの聞き取りと組み立ての費用は、内容を伺ってからお見積もりします。すぐ使えるのは求人原稿の作成と点検など採用の仕事で、現場の判断や見積もりの決まりごとは、会社ごとに組み立てます。</p>
+</div></section>
+<section class="w ask" id="form">
+  <div><h2>まず一つ、教えてください。</h2><p>いちばんよく聞かれることを一つ書いて送ってください。それを登録できるか、どこまで任せられるかをお答えします。できないことは、できないとお伝えします。</p>
+  <img src="images/osaka_kouji.jpg" alt="大阪の川沿いの工事現場とクレーン" width="1800" height="1097" loading="lazy"></div>
+  <div><form class="lead">
+  <input type="hidden" name="_subject" value="【ATAMA ai LP03】お問い合わせ">
+  <input type="hidden" name="_template" value="table">
+  <input type="hidden" name="見たLP" value="03 現場">
+  <input type="hidden" name="流入元" value="">
+  <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <label>会社名・屋号<input type="text" name="会社名" required autocomplete="organization"></label>
+  <label>お名前<input type="text" name="お名前" required autocomplete="name"></label>
+  <label>メールアドレス<input type="email" name="email" required autocomplete="email" inputmode="email"></label>
+  <label><span>電話番号 <em>なくても構いません</em></span><input type="tel" name="電話番号" autocomplete="tel" inputmode="tel"></label>
+  <label><span>現場からよく聞かれること <em>一言でも、空欄でも構いません</em></span><textarea name="ご相談内容" placeholder="例：雨の日に作業を止める基準、材料の発注先の選び方"></textarea></label>
+  <button type="submit">無料で話を聞いてみる</button>
+  <p class="note">通常1営業日以内に、担当者からメールでお返事します。送信すると<a href="privacy.html">個人情報の取り扱い</a>に同意したものとします。</p>
+</form>
+</div>
+</section>
+<footer class="foot"><div class="w"><p>ATAMA&nbsp;aiは株式会社Clutchが開発・提供しています。</p>
+<p>株式会社Clutch　大阪府大阪市西区西本町1丁目13-39-606号　代表取締役 元田 知希</p>
+<p><a href="privacy.html">個人情報の取り扱い</a>　写真はイメージです。</p>
+</div></footer>
+<a class="stick" href="#form">無料で話を聞いてみる</a>
+<script>(function(){var f=document.querySelector('form.lead');f.addEventListener('submit',function(e){e.preventDefault();
+var o=f.querySelector('.err');if(o)o.remove();var p=document.createElement('p');p.className='err';p.setAttribute('role','alert');
+p.textContent='確認用のページなので、送信されません。';f.querySelector('button[type=submit]').before(p)});
+var s=document.querySelector('.stick');if(s&&window.IntersectionObserver){var i=false,u=function(){s.classList.toggle('on',scrollY>500&&!i)};
+new IntersectionObserver(function(x){i=x[0].isIntersecting;u()}).observe(f.parentNode);addEventListener('scroll',u,{passive:true})}})();</script>
+</body></html>

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<title>ATAMA ai｜採用業務と社内の判断基準をまとめるAIツール</title>
+<meta name="description" content="機能、料金、情報の取り扱い、できないことを一覧にしました。比較検討中のご担当者向けのページです。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body,h1,h2,h3,h4,p,ul,ol,dl,dd,figure,table,blockquote{margin:0;padding:0}
+ul,ol{list-style:none}
+[hidden]{display:none!important}
+img{display:block;max-width:100%;height:auto}
+table{border-collapse:collapse;width:100%}
+a{color:inherit}
+h1,h2,h3{word-break:auto-phrase;line-break:strict}
+button,input,textarea,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--focus,#1a6fd4);outline-offset:2px}
+.lead{display:grid;gap:16px}
+.lead label{display:grid;gap:5px;font-size:15px;font-weight:700}
+.lead label em{font-style:normal;font-weight:400;font-size:13px;opacity:.75;display:inline-block}
+.lead input:not([type=hidden]),.lead textarea{width:100%;font-weight:400;font-size:16px;line-height:1.6;padding:11px 12px;background:var(--f-bg,#fff);color:var(--f-ink,#1b1b1b);border:1px solid var(--f-line,#8a8a8a);border-radius:var(--f-r,0)}
+.lead textarea{min-height:96px;resize:vertical}
+.lead .hp{position:absolute;left:-9999px}
+.lead button{justify-self:stretch;border:0;cursor:pointer;background:var(--cta);color:var(--cta-ink,#fff);font-weight:700;font-size:18px;line-height:1.4;padding:18px 20px;border-radius:var(--f-r,0)}
+.lead button:hover{filter:brightness(1.12)}
+.lead button[disabled]{opacity:.6;cursor:wait}
+.lead .note{font-size:13px;line-height:1.7}
+.lead .err{color:#b3140c;background:#fff;padding:8px 12px;font-size:14px;line-height:1.6}
+.done{padding:28px 24px;background:#fff;color:#1b1b1b;border:1px solid #8a8a8a;line-height:1.9}
+.done b{display:block;font-size:20px;margin-bottom:6px}
+.btn{display:inline-block;background:var(--cta);color:var(--cta-ink,#fff);font-weight:700;text-decoration:none;line-height:1.4;padding:16px 28px;border-radius:var(--f-r,0)}
+.btn:hover{filter:brightness(1.12)}
+.foot{font-size:13px;line-height:1.9}
+.stick{display:none}
+@media(max-width:760px){
+ .stick{display:block;position:fixed;inset:auto 0 0 0;z-index:20;background:var(--cta);color:var(--cta-ink,#fff);text-align:center;text-decoration:none;font-weight:700;font-size:16px;padding:15px 12px calc(15px + env(safe-area-inset-bottom));transform:translateY(110%);transition:transform .2s}
+ .stick.on{transform:none}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.stick{transition:none}}
+
+:root{--cta:#00573f;--f-line:#888;--g:#00573f}
+body{font-family:"BIZ UDPGothic","Hiragino Sans","Yu Gothic",sans-serif;background:#fff;color:#222;font-size:16px;line-height:1.85}
+.top{border-bottom:1px solid #bbb}
+.top div{max-width:1160px;margin:0 auto;padding:14px 24px;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.top b{font-size:20px}
+.top .btn{padding:9px 18px;font-size:15px}
+.page{max-width:1160px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:210px minmax(0,1fr);gap:54px}
+nav{position:sticky;top:0;align-self:start;padding-top:44px;font-size:15px}
+nav a{display:block;padding:8px 0;border-bottom:1px solid #ccc;text-decoration:none}
+nav a:hover{color:var(--g);text-decoration:underline}
+main{padding:40px 0 70px}
+h1{font-size:clamp(27px,3vw,38px);line-height:1.5}
+.intro{display:grid;grid-template-columns:1.25fr 1fr;gap:34px;margin-top:20px;align-items:start}
+.intro img{height:250px;width:100%;object-fit:cover}
+.intro .btn{margin-top:20px}
+section{margin-top:64px;scroll-margin-top:16px}
+h2{font-size:25px;line-height:1.5;border-bottom:3px solid var(--g);padding-bottom:8px;margin-bottom:20px}
+th,td{border:1px solid #aaa;padding:12px 14px;text-align:left;vertical-align:top}
+th{background:#edf3f0;font-weight:700}
+thead th{background:var(--g);color:#fff;border-color:var(--g)}
+.scroll{overflow-x:auto}
+.fn th:first-child{white-space:nowrap}
+.flow{counter-reset:n}
+.flow li{counter-increment:n;display:grid;grid-template-columns:44px 170px 1fr;gap:10px;padding:13px 0;border-bottom:1px solid #bbb}
+.flow li::before{content:counter(n);font-weight:700;font-size:22px;line-height:1.4;color:var(--g)}
+.mini{font-size:14px;margin-top:10px}
+details{border-bottom:1px solid #bbb}
+summary{cursor:pointer;font-weight:700;padding:14px 0}
+details p{padding:0 0 16px 1.2em}
+.formbox{border:1px solid #888;padding:30px 34px;background:#f7f9f8}
+.foot{border-top:1px solid #bbb;padding:22px 24px 80px;max-width:1160px;margin:0 auto}
+@media(max-width:860px){.page{grid-template-columns:minmax(0,1fr);gap:0}nav{position:static;padding-top:20px;columns:2;column-gap:20px;font-size:14px}}
+@media(max-width:760px){.top div,.page{padding-left:16px;padding-right:16px}.top b{font-size:17px}main{padding-top:24px}.intro{grid-template-columns:1fr}.intro img{height:200px}section{margin-top:48px}h2{font-size:21px}
+ .fn table,.fn tbody,.fn tr,.fn td,.fn th{display:block}.fn thead{display:none}.fn tr{border:1px solid #aaa;margin-bottom:12px}.fn td,.fn th{border:0;padding:8px 12px}.fn td+td{border-top:1px dotted #aaa}
+ th,td{padding:10px}.flow li{grid-template-columns:30px 1fr}.flow li p{grid-column:2}.formbox{padding:20px 14px}}
+</style>
+</head>
+<body><p style="margin:0;padding:8px 14px;background:#222;color:#fff;font:14px/1.6 sans-serif;text-align:center">確認用の案です。内容は変わることがあります。 <a href="index.html" style="color:#fff">一覧へ戻る</a></p>
+<header class="top"><div><b>ATAMA&nbsp;ai</b><a class="btn" href="#form">相談する</a></div></header>
+<div class="page">
+<nav aria-label="目次"><a href="#kinou">できること</a><a href="#dekinai">できないこと</a><a href="#anzen">情報の取り扱い</a><a href="#nagare">導入の流れ</a><a href="#ryokin">料金</a><a href="#qa">よくある質問</a><a href="#form">相談する</a></nav>
+<main>
+  <h1>求人原稿の作成と点検、社内の判断基準の共有を、一つの画面で。</h1>
+  <div class="intro">
+    <div><p>ATAMA&nbsp;aiは、採用業務のためのAIツールです。会社に蓄えた知識を登録すると、AIがそれを参照して原稿を書き、点検し、提案します。どの知識を参照したかは、結果と一緒に表示します。</p>
+    <p style="margin-top:12px">このページは、ほかのツールと比べている方が、必要なことを確かめられるように作りました。</p>
+    <a class="btn" href="#form">資料と見積もりを相談する</a></div>
+    <img src="images/laptop_te.jpg" alt="窓際の机でノートパソコンを操作する手元" width="1800" height="1201">
+  </div>
+  <section id="kinou"><h2>できること</h2>
+    <div class="fn"><table>
+      <thead><tr><th>機能</th><th>出てくるもの</th><th>AIに守らせていること</th></tr></thead>
+      <tbody>
+      <tr><th>求人原稿の作成</th><td>タイトル案、本文、訴求の意図</td><td>給与など未入力の項目を作り話で埋めない</td></tr>
+      <tr><th>掲載ルールの点検</th><td>該当箇所、理由、根拠、修正案</td><td>一次チェックと明示し、掲載可否は保証しない</td></tr>
+      <tr><th>媒体の分析</th><td>課題の仮説、改善策</td><td>数値はプログラムが計算し、AIは計算しない</td></tr>
+      <tr><th>採用戦略の相談</th><td>課題、会社の魅力の整理、施策、測り方</td><td>提案はすべて仮説として示す</td></tr>
+      <tr><th>月次報告の下書き</th><td>良かった点、課題、次の打ち手</td><td>事実と仮説を分けて書く</td></tr>
+      </tbody></table></div>
+    <p class="mini">このほかに、顧客企業と案件の管理、Indeed一括掲載用CSVの書き出し、掲載後の実績入力があります。採用以外の業務は、聞き取りをしたうえで個別に組み立てます。</p>
+  </section>
+  <section id="dekinai"><h2>できないこと</h2>
+    <table><tbody>
+      <tr><th style="width:34%">応募者の個人情報の管理</th><td>扱いません。応募者管理は、お使いのシステムを続けてください。</td></tr>
+      <tr><th>自動での応募者対応</th><td>AIは提案までです。送信や決定は人が行います。</td></tr>
+      <tr><th>媒体審査の通過保証</th><td>できません。最終判断は各媒体が行います。</td></tr>
+      <tr><th>採用人数の保証</th><td>ツールの利用だけではお約束できません。運用の代行をご希望の場合は、別途ご相談ください。</td></tr>
+    </tbody></table>
+  </section>
+  <section id="anzen"><h2>情報の取り扱い</h2>
+    <table><tbody>
+      <tr><th style="width:34%">組織ごとの分離</th><td>顧客企業、案件、実績などの業務データは、ほかの契約組織から見えないように分けています。</td></tr>
+      <tr><th>AIに渡す前の処理</th><td>電話番号、メールアドレス、郵便番号を伏せ字に置き換えます。人名は自動では伏せられないため、入力しない運用をお願いしています。</td></tr>
+      <tr><th>操作の記録</th><td>誰がいつ何をしたかを記録し、管理者が確認できます。</td></tr>
+      <tr><th>登録した知識の公開範囲</th><td>導入時に、どこまで共有するかを確認してから登録します。</td></tr>
+    </tbody></table>
+  </section>
+  <section id="nagare"><h2>導入の流れ</h2>
+    <ol class="flow"><li><b>相談</b><p>いまの業務と困りごとを伺います。オンライン、無料です。</p></li><li><b>見積もり</b><p>使う範囲と、登録する知識の量から金額を出します。</p></li><li><b>聞き取りと登録</b><p>資料、PDF、ChatGPTやClaudeでのやりとりなどを材料に下書きを作り、確認いただいたものを公開します。</p></li><li><b>利用開始</b><p>実際の業務で使いながら、足りない知識を足していきます。</p></li></ol>
+  </section>
+  <section id="ryokin"><h2>料金</h2>
+    <table><tbody><tr><th style="width:34%">月額利用料</th><td><b style="font-size:24px">10万円から</b><br>AIの利用量が基本枠を超える場合は、追加の費用がかかります。</td></tr><tr><th>導入費用</th><td>聞き取りと登録の範囲によりお見積もり</td></tr><tr><th>相談・見積もり</th><td>無料</td></tr></tbody></table>
+  </section>
+  <section id="qa"><h2>よくある質問</h2>
+    <details><summary>ChatGPTを社員に配るのと何が違いますか</summary><p>一般的な答えでよければ、それで足りることも多いです。ATAMA&nbsp;aiは、会社の知識を人が確認してから登録し、答えに出典を付け、採用業務の画面に沿って使える点が違います。</p></details>
+    <details><summary>ITに詳しい社員がいません</summary><p>はじめの登録は当社が行います。日々の操作は、画面に沿って入力する形です。</p></details>
+    <details><summary>採用代行も一緒に頼めますか</summary><p>はい。当社は採用代行サービス「HIRE-X」を運営しています。ツールだけ、代行だけ、両方のいずれも相談いただけます。</p></details>
+  </section>
+  <section id="form"><h2>相談する</h2><div class="formbox"><form class="lead">
+  <input type="hidden" name="_subject" value="【ATAMA ai LP06】お問い合わせ">
+  <input type="hidden" name="_template" value="table">
+  <input type="hidden" name="見たLP" value="06 仕様書">
+  <input type="hidden" name="流入元" value="">
+  <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <label>会社名・屋号<input type="text" name="会社名" required autocomplete="organization"></label>
+  <label>お名前<input type="text" name="お名前" required autocomplete="name"></label>
+  <label>メールアドレス<input type="email" name="email" required autocomplete="email" inputmode="email"></label>
+  <label><span>電話番号 <em>なくても構いません</em></span><input type="tel" name="電話番号" autocomplete="tel" inputmode="tel"></label>
+  <label><span>確認したいこと <em>一言でも、空欄でも構いません</em></span><textarea name="ご相談内容" placeholder="例：利用人数、社内の稟議に必要な資料、導入までの期間"></textarea></label>
+  <button type="submit">資料と見積もりを相談する</button>
+  <p class="note">通常1営業日以内に、担当者からメールでお返事します。送信すると<a href="privacy.html">個人情報の取り扱い</a>に同意したものとします。</p>
+</form>
+</div></section>
+</main></div>
+<footer class="foot"><p>ATAMA&nbsp;aiは株式会社Clutchが開発・提供しています。</p>
+<p>株式会社Clutch　大阪府大阪市西区西本町1丁目13-39-606号　代表取締役 元田 知希</p>
+<p><a href="privacy.html">個人情報の取り扱い</a>　写真はイメージです。</p>
+</footer>
+<a class="stick" href="#form">資料と見積もりを相談する</a>
+<script>(function(){var f=document.querySelector('form.lead');f.addEventListener('submit',function(e){e.preventDefault();
+var o=f.querySelector('.err');if(o)o.remove();var p=document.createElement('p');p.className='err';p.setAttribute('role','alert');
+p.textContent='確認用のページなので、送信されません。';f.querySelector('button[type=submit]').before(p)});
+var s=document.querySelector('.stick');if(s&&window.IntersectionObserver){var i=false,u=function(){s.classList.toggle('on',scrollY>500&&!i)};
+new IntersectionObserver(function(x){i=x[0].isIntersecting;u()}).observe(f.parentNode);addEventListener('scroll',u,{passive:true})}})();</script>
+</body></html>
